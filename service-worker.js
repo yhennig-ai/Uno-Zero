@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "uno-zero-v1";
+const CACHE_NAME = "uno-zero-v2";
 
 const DATEIEN = [
     "./",
