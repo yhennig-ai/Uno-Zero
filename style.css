@@ -1,0 +1,310 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFF4DF;
+    color: #333;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-header {
+    background: #F49A24;
+    border-radius: 22px;
+    padding: 25px 15px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+.logo-bereich {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-uno {
+    background: #E53935;
+    color: white;
+    font-size: 38px;
+    font-weight: 900;
+    font-style: italic;
+    padding: 5px 15px;
+    border-radius: 50%;
+    transform: rotate(-8deg);
+    text-shadow: 2px 2px 2px #333;
+}
+
+.logo-zero {
+    font-size: 38px;
+    font-weight: 900;
+    color: white;
+}
+
+.app-header p {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.seite {
+    display: none;
+    padding-top: 25px;
+}
+
+.seite.aktiv {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    color: #263C35;
+    margin-bottom: 8px;
+}
+
+.untertitel {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.karten-deko {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0 35px;
+}
+
+.deko-karte {
+    width: 65px;
+    height: 95px;
+    border: 4px solid white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    font-weight: 900;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transform: rotate(-5deg);
+}
+
+.deko-karte:nth-child(even) {
+    transform: rotate(5deg);
+}
+
+.rot {
+    background: #E53935;
+    color: white;
+}
+
+.gelb {
+    background: #F9D648;
+    color: #333;
+}
+
+.blau {
+    background: #2587D5;
+    color: white;
+}
+
+.gruen {
+    background: #299B55;
+    color: white;
+}
+
+.startkarte {
+    background: white;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.startkarte h2 {
+    color: #263C35;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #E5E5E5;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 18px;
+    background: white;
+}
+
+.haupt-button {
+    width: 100%;
+    padding: 16px;
+    background: #E53935;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.haupt-button:hover {
+    background: #C62828;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 25px 0;
+}
+
+@media (max-width: 400px) {
+    .app-container {
+        padding: 12px;
+    }
+
+    .deko-karte {
+        width: 58px;
+        height: 85px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+/* SIEGEREHRUNG */
+
+.siegerkarte {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.sieger-konfetti {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.siegerkarte h1 {
+    color: #E53935;
+    margin-bottom: 10px;
+}
+
+.siegerkarte h2 {
+    color: #263C35;
+    margin-bottom: 22px;
+}
+
+.siegerliste {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sieger-zeile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 10px;
+    background: #FFF4DF;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.sieger-medaille {
+    font-size: 25px;
+}
+
+.sieger-name {
+    flex: 1;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.sieger-punkte {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.platz-1 {
+    background: #FFF0B8;
+    border: 2px solid #E6B52F;
+}
+
+.platz-2 {
+    background: #E9EDF1;
+}
+
+.platz-3 {
+    background: #F7E1D2;
+}
+
+.sieger-abschluss {
+    color: #299B55;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+/* RUNDENÜBERSICHT */
+
+.runden-zeile {
+    background: #FFF4DF;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.runden-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.runden-punkte {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.aendern-button {
+    background: #2587D5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.aendern-button:hover {
+    background: #1769AD;
+}

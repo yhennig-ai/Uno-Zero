@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F49A24">
+    <meta name="description" content="UNO ZERO – Unser Punktebegleiter für den Spieleabend">
+
+    <title>UNO ZERO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="app-header">
+            <div class="logo-bereich">
+                <span class="logo-uno">UNO</span>
+                <span class="logo-zero">ZERO</span>
+            </div>
+            <p>Unser Spieleabend</p>
+        </header>
+
+        <main id="app">
+
+            <section id="startseite" class="seite aktiv">
+
+                <h1>Auf die Plätze, fertig, los!</h1>
+                <p class="untertitel">
+                    Wer sammelt die wenigsten Punkte?
+                </p>
+
+                <div class="karten-deko">
+                    <div class="deko-karte rot">0</div>
+                    <div class="deko-karte gelb">0</div>
+                    <div class="deko-karte blau">0</div>
+                    <div class="deko-karte gruen">0</div>
+                </div>
+
+                <div class="startkarte">
+                    <h2>Neues Spiel starten</h2>
+
+                    <label for="spieleranzahl">
+                        Wie viele spielen mit?
+                    </label>
+
+                    <select id="spieleranzahl">
+                        <option value="2">2 Spieler</option>
+                        <option value="3">3 Spieler</option>
+                        <option value="4" selected>4 Spieler</option>
+                        <option value="5">5 Spieler</option>
+                        <option value="6">6 Spieler</option>
+                        <option value="7">7 Spieler</option>
+                        <option value="8">8 Spieler</option>
+                    </select>
+
+                    <div id="spielernamen"></div>
+
+                    <button id="spielStarten" class="haupt-button">
+                        Spiel starten
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            UNO ZERO · 9 Runden voller Spannung
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(() => console.log("UNO ZERO ist offline bereit!"))
+                .catch(fehler => console.log("Service Worker Fehler:", fehler));
+        });
+    }
+</script>
+
+</body>
+</html>
