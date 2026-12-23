@@ -1,310 +1,379 @@
 
+/* =====================================
+   ZERO SCORE – Grundgestaltung
+   ===================================== */
+
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --grasgruen: #A6C77A;
+  --dunkelgruen: #355B32;
+  --gelb: #F7D94C;
+  --weiss: #FFFDF3;
+  --lila: #8052B5;
+  --orange: #F28A32;
+  --spielgruen: #376B43;
+  --schwarz: #252525;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #FFF4DF;
-    color: #333;
-    min-height: 100vh;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dunkelgruen);
+
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,0.28), transparent 25%),
+    radial-gradient(circle at 85% 80%, rgba(247,217,76,0.18), transparent 30%),
+    var(--grasgruen);
 }
 
-.app-container {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-    min-height: 100vh;
-    padding: 20px;
+/* =====================================
+   STARTSEITE
+   ===================================== */
+
+.startseite {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 35px 30px 25px;
+
+  display: flex;
+  flex-direction: column;
 }
 
-.app-header {
-    background: #F49A24;
-    border-radius: 22px;
-    padding: 25px 15px;
-    text-align: center;
-    color: white;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+/* =====================================
+   KOPFBEREICH
+   ===================================== */
+
+.kopfbereich {
+  text-align: center;
+  margin-bottom: 45px;
 }
 
 .logo-bereich {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 }
 
-.logo-uno {
-    background: #E53935;
-    color: white;
-    font-size: 38px;
-    font-weight: 900;
-    font-style: italic;
-    padding: 5px 15px;
-    border-radius: 50%;
-    transform: rotate(-8deg);
-    text-shadow: 2px 2px 2px #333;
+.logo-text {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 1000;
+  letter-spacing: -4px;
+  line-height: 1;
+  color: var(--weiss);
+  text-shadow:
+    3px 4px 0 var(--dunkelgruen),
+    6px 7px 0 rgba(0,0,0,0.12);
 }
 
-.logo-zero {
-    font-size: 38px;
-    font-weight: 900;
-    color: white;
+.logo-text span {
+  color: var(--gelb);
 }
 
-.app-header p {
-    margin-top: 12px;
-    font-size: 15px;
-    font-weight: bold;
+/* Die vier kleinen Karten im Logo */
+
+.logo-karten {
+  position: relative;
+  width: 100px;
+  height: 75px;
+  flex-shrink: 0;
 }
 
-.seite {
-    display: none;
-    padding-top: 25px;
+.mini-karte {
+  position: absolute;
+  top: 8px;
+  width: 43px;
+  height: 58px;
+
+  border: 3px solid var(--weiss);
+  border-radius: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: white;
+
+  box-shadow: 2px 4px 6px rgba(0,0,0,0.2);
 }
 
-.seite.aktiv {
-    display: block;
+.mini-lila {
+  background: var(--lila);
+  left: 0;
+  transform: rotate(-20deg);
 }
 
-h1 {
-    text-align: center;
-    font-size: 25px;
-    color: #263C35;
-    margin-bottom: 8px;
+.mini-orange {
+  background: var(--orange);
+  left: 19px;
+  transform: rotate(-8deg);
+}
+
+.mini-gruen {
+  background: var(--spielgruen);
+  left: 38px;
+  transform: rotate(7deg);
+}
+
+.mini-schwarz {
+  background: var(--schwarz);
+  left: 57px;
+  transform: rotate(19deg);
 }
 
 .untertitel {
-    text-align: center;
-    color: #777;
-    margin-bottom: 25px;
+  margin-top: 20px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--dunkelgruen);
 }
 
-.karten-deko {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 25px 0 35px;
+/* =====================================
+   SPIELKARTEN
+   ===================================== */
+
+.spielbereich {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
 }
 
-.deko-karte {
-    width: 65px;
-    height: 95px;
-    border: 4px solid white;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 48px;
-    font-weight: 900;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    transform: rotate(-5deg);
+.spielkarte {
+  position: relative;
+  min-height: 220px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  text-decoration: none;
+  color: white;
+
+  border: 4px solid rgba(255,255,255,0.9);
+  border-radius: 5px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 9px 0 rgba(53,91,50,0.35),
+    0 14px 22px rgba(0,0,0,0.15);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
-.deko-karte:nth-child(even) {
-    transform: rotate(5deg);
+/* Große transparente Kartennummer */
+
+.spielnummer {
+  position: absolute;
+  right: 15px;
+  top: -18px;
+
+  font-size: 8rem;
+  font-weight: 1000;
+  line-height: 1;
+
+  color: rgba(255,255,255,0.17);
+  pointer-events: none;
 }
 
-.rot {
-    background: #E53935;
-    color: white;
+/* Spieltitel */
+
+.spielname {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 35px;
+
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 1000;
+  letter-spacing: 1px;
+  text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
 }
 
-.gelb {
-    background: #F9D648;
-    color: #333;
+/* Kleiner Hinweis */
+
+.spielhinweis {
+  position: relative;
+  z-index: 1;
+
+  display: inline-block;
+  padding: 9px 17px;
+
+  background: var(--weiss);
+  color: var(--dunkelgruen);
+
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.blau {
-    background: #2587D5;
-    color: white;
+/* =====================================
+   DIE VIER SPIELFARBEN
+   ===================================== */
+
+.spiel-lila {
+  background: linear-gradient(140deg, #986BC9, #68409A);
 }
 
-.gruen {
-    background: #299B55;
-    color: white;
+.spiel-orange {
+  background: linear-gradient(140deg, #FFAA4E, #D86B1E);
 }
 
-.startkarte {
-    background: white;
-    border-radius: 20px;
-    padding: 25px 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+.spiel-gruen {
+  background: linear-gradient(140deg, #548B5B, #285638);
 }
 
-.startkarte h2 {
-    color: #263C35;
-    text-align: center;
-    margin-bottom: 22px;
+.spiel-schwarz {
+  background: linear-gradient(140deg, #454545, #171717);
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
+/* =====================================
+   BEWEGUNG BEIM BERÜHREN / ANKLICKEN
+   ===================================== */
+
+.spielkarte:hover {
+  transform: translateY(-7px) rotate(-1deg);
+  box-shadow:
+    0 14px 0 rgba(53,91,50,0.3),
+    0 20px 28px rgba(0,0,0,0.2);
+
+  filter: brightness(1.08);
 }
 
-select,
-input {
-    width: 100%;
-    padding: 13px;
-    border: 2px solid #E5E5E5;
-    border-radius: 10px;
-    font-size: 16px;
-    margin-bottom: 18px;
-    background: white;
+.spielkarte:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 4px 0 rgba(53,91,50,0.3),
+    0 7px 12px rgba(0,0,0,0.15);
 }
 
-.haupt-button {
-    width: 100%;
-    padding: 16px;
-    background: #E53935;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+/* =====================================
+   FUSSBEREICH
+   ===================================== */
+
+.fussbereich {
+  margin-top: auto;
+  padding-top: 45px;
+  text-align: center;
 }
 
-.haupt-button:hover {
-    background: #C62828;
+.fussbereich p {
+  display: inline-block;
+  padding: 12px 22px;
+
+  color: var(--dunkelgruen);
+  background: rgba(255,255,255,0.35);
+
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
 }
 
-footer {
-    text-align: center;
-    color: #999;
-    font-size: 12px;
-    padding: 25px 0;
-}
+/* =====================================
+   HANDYANSICHT
+   ===================================== */
 
-@media (max-width: 400px) {
-    .app-container {
-        padding: 12px;
-    }
+@media (max-width: 600px) {
 
-    .deko-karte {
-        width: 58px;
-        height: 85px;
-    }
+  .startseite {
+    padding: 25px 16px 20px;
+  }
 
-    h1 {
-        font-size: 22px;
-    }
-}
+  .kopfbereich {
+    margin-bottom: 35px;
+  }
 
-/* SIEGEREHRUNG */
-
-.siegerkarte {
-    background: white;
-    padding: 25px 18px;
-    border-radius: 22px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
-    text-align: center;
-}
-
-.sieger-konfetti {
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-.siegerkarte h1 {
-    color: #E53935;
-    margin-bottom: 10px;
-}
-
-.siegerkarte h2 {
-    color: #263C35;
-    margin-bottom: 22px;
-}
-
-.siegerliste {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.sieger-zeile {
-    display: flex;
-    align-items: center;
+  .logo-bereich {
     gap: 8px;
-    padding: 13px 10px;
-    background: #FFF4DF;
-    border-radius: 12px;
-    text-align: left;
+  }
+
+  .logo-text {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    letter-spacing: -2px;
+  }
+
+  .logo-karten {
+    transform: scale(0.75);
+    transform-origin: left center;
+    width: 78px;
+    margin-right: -12px;
+  }
+
+  .untertitel {
+    margin-top: 12px;
+    font-size: 0.9rem;
+  }
+
+  .spielbereich {
+    gap: 13px;
+  }
+
+  .spielkarte {
+    min-height: 175px;
+    padding: 15px;
+  }
+
+  .spielnummer {
+    font-size: 6rem;
+    right: 8px;
+    top: -10px;
+  }
+
+  .spielname {
+    margin-top: 28px;
+    font-size: clamp(1.15rem, 5vw, 1.7rem);
+  }
+
+  .spielhinweis {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+
+  .fussbereich {
+    padding-top: 30px;
+  }
 }
 
-.sieger-medaille {
-    font-size: 25px;
-}
+/* Sehr kleine Displays */
 
-.sieger-name {
-    flex: 1;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
+@media (max-width: 360px) {
 
-.sieger-punkte {
-    white-space: nowrap;
-    font-size: 14px;
-}
+  .logo-text {
+    font-size: 2rem;
+  }
 
-.platz-1 {
-    background: #FFF0B8;
-    border: 2px solid #E6B52F;
-}
+  .logo-karten {
+    transform: scale(0.65);
+    width: 65px;
+    margin-right: -18px;
+  }
 
-.platz-2 {
-    background: #E9EDF1;
-}
+  .spielkarte {
+    min-height: 155px;
+    padding: 11px;
+  }
 
-.platz-3 {
-    background: #F7E1D2;
-}
-
-.sieger-abschluss {
-    color: #299B55;
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 22px;
-}
-
-/* RUNDENÜBERSICHT */
-
-.runden-zeile {
-    background: #FFF4DF;
-    border-radius: 12px;
-    padding: 13px;
-    margin-bottom: 10px;
-}
-
-.runden-kopf {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 9px;
-}
-
-.runden-punkte {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #555;
-}
-
-.aendern-button {
-    background: #2587D5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.aendern-button:hover {
-    background: #1769AD;
+  .spielname {
+    font-size: 1.05rem;
+  }
 }

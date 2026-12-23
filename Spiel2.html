@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A6C77A">
+
+  <title>ZERO SCORE – Spiel 2</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #A6C77A;
+      color: #355B32;
+    }
+
+    button, input { font: inherit; }
+
+    .spielseite {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 22px 18px 40px;
+    }
+
+    .spielkopf {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .spiel-logo {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 1000;
+      letter-spacing: -2px;
+      color: white;
+      text-shadow: 2px 3px 0 #355B32;
+    }
+
+    .spiel-logo span { color: #F7D94C; }
+
+    .zurueck {
+      display: inline-block;
+      padding: 10px 15px;
+      background: white;
+      color: #355B32;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .spiel-titel {
+      text-align: center;
+      margin: 15px 0 25px;
+    }
+
+    .spiel-titel h1 {
+      font-size: 2rem;
+      font-weight: 1000;
+      color: white;
+      text-shadow: 2px 3px 0 #355B32;
+    }
+
+    .spiel-titel p {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    .bereich {
+      background: #FFFDF3;
+      padding: 22px;
+      margin-bottom: 18px;
+      border: 3px solid white;
+      border-radius: 5px;
+      box-shadow: 0 6px 0 rgba(53,91,50,0.25);
+    }
+
+    .bereich h2 {
+      font-size: 1.35rem;
+      margin-bottom: 15px;
+      color: #355B32;
+    }
+
+    .spielerzeile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spielerzeile input {
+      min-width: 0;
+      flex: 1;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #A6C77A;
+      border-radius: 4px;
+      background: white;
+      color: #253D25;
+    }
+
+    input:focus {
+      outline: 3px solid #F7D94C;
+      border-color: #355B32;
+    }
+
+    .knopf {
+      border: 0;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .knopf:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    .knopf-gelb {
+      background: #F7D94C;
+      color: #355B32;
+    }
+
+    .knopf-gruen {
+      background: #376B43;
+      color: white;
+    }
+
+    .knopf-hell {
+      background: #E5EED7;
+      color: #355B32;
+    }
+
+    .knopf-rot {
+      background: #A94438;
+      color: white;
+    }
+
+    .knopf-klein { padding: 9px 12px; }
+
+    .knopf-voll {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .knopf:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hinweis {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .werkzeugleiste {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .rundenanzeige {
+      font-size: 1.2rem;
+      font-weight: 1000;
+      color: #355B32;
+    }
+
+    .bildschirm-knopf {
+      background: #355B32;
+      color: white;
+    }
+
+    .spieler-punkte {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spieler-punkte label {
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .spieler-punkte input {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .zwischenstand {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #DCE7CE;
+      font-weight: bold;
+    }
+
+    .zwischenstand:last-child { border-bottom: 0; }
+
+    .punktezahl {
+      font-size: 1.15rem;
+      color: #355B32;
+    }
+
+    .kleiner-text {
+      font-size: 0.88rem;
+      color: #60745A;
+      margin-top: 10px;
+    }
+
+    .sieger {
+      text-align: center;
+      background: #F7D94C;
+      color: #355B32;
+      padding: 22px 12px;
+      margin-bottom: 18px;
+      border: 3px solid white;
+      border-radius: 5px;
+    }
+
+    .sieger h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .siegername {
+      font-size: 1.5rem;
+      font-weight: 1000;
+    }
+
+    .platzzeile {
+      display: grid;
+      grid-template-columns: 55px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px 5px;
+      border-bottom: 1px solid #DCE7CE;
+    }
+
+    .platznummer {
+      font-size: 1.3rem;
+      font-weight: 1000;
+    }
+
+    .platzname {
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .platzpunkte { font-weight: 1000; }
+
+    .platzzeile:first-child .platznummer { color: #C18A00; }
+    .platzzeile:nth-child(2) .platznummer { color: #777; }
+    .platzzeile:nth-child(3) .platznummer { color: #A66A37; }
+
+    .speicherhinweis {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    .versteckt { display: none !important; }
+
+    @media (max-width: 500px) {
+      .spielseite { padding: 15px 12px 30px; }
+      .bereich { padding: 16px; }
+      .spielkopf { margin-bottom: 15px; }
+      .spiel-titel h1 { font-size: 1.7rem; }
+      .spieler-punkte { grid-template-columns: 1fr 90px; }
+      .werkzeugleiste { align-items: stretch; }
+      .werkzeugleiste button { flex: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="spielseite">
+
+  <header class="spielkopf">
+    <div class="spiel-logo">ZERO <span>SCORE</span></div>
+    <a class="zurueck" href="index.html">← Startseite</a>
+  </header>
+
+  <div class="spiel-titel">
+    <h1>SPIEL 2</h1>
+    <p>Wenig Punkte bringen dich nach vorn!</p>
+  </div>
+
+  <section id="aufbau" class="bereich">
+    <h2>Wer spielt mit?</h2>
+
+    <div id="spielerListe"></div>
+
+    <button id="spielerHinzufuegen" class="knopf knopf-hell">
+      + Spieler hinzufügen
+    </button>
+
+    <p class="hinweis">
+      Ihr könnt mit bis zu 8 Spielern spielen.
+      Gebt jedem Spieler einen Namen.
+    </p>
+
+    <button id="spielStarten" class="knopf knopf-gruen knopf-voll">
+      Spiel starten
+    </button>
+  </section>
+
+  <section id="spielbereich" class="versteckt">
+
+    <div class="werkzeugleiste">
+      <div id="rundenanzeige" class="rundenanzeige">
+        Runde 1 von 9
+      </div>
+
+      <button id="bildschirmKnopf" class="knopf bildschirm-knopf">
+        Bildschirm: AUS
+      </button>
+    </div>
+
+    <section class="bereich">
+      <h2 id="rundenTitel">Punkte für Runde 1</h2>
+
+      <p class="hinweis">
+        Tragt die Punkte ein, die jeder Spieler in dieser Runde bekommen hat.
+      </p>
+
+      <div id="punkteEingabe"></div>
+
+      <button id="rundeSpeichern" class="knopf knopf-gruen knopf-voll">
+        Runde speichern
+      </button>
+    </section>
+
+    <section class="bereich">
+      <h2>Aktueller Zwischenstand</h2>
+      <div id="zwischenstand"></div>
+      <p class="kleiner-text">
+        Die niedrigste Punktzahl liegt vorne.
+      </p>
+    </section>
+
+    <div class="speicherhinweis">
+      <span id="speicherStatus">Spielstand wird automatisch gespeichert.</span>
+    </div>
+
+    <button id="neustart" class="knopf knopf-rot knopf-voll">
+      Neues Spiel starten
+    </button>
+
+  </section>
+
+  <section id="ergebnis" class="versteckt">
+
+    <div class="sieger">
+      <h2>🏆 Siegerehrung 🏆</h2>
+      <p>Das Spiel ist beendet!</p>
+      <div id="siegerName" class="siegername"></div>
+    </div>
+
+    <section class="bereich">
+      <h2>Die Platzierungen</h2>
+      <div id="platzierungen"></div>
+    </section>
+
+    <button id="neuesSpielErgebnis" class="knopf knopf-gruen knopf-voll">
+      Noch einmal spielen
+    </button>
+
+    <a href="index.html" class="zurueck" style="display:block;text-align:center;margin-top:12px;">
+      Zurück zur Startseite
+    </a>
+
+  </section>
+
+</main>
+
+<script>
+  const SPEICHER_SCHLUESSEL = "zeroScoreSpiel2";
+
+  let spieler = [];
+  let spielPhase = "aufbau";
+  let wakeLock = null;
+  let bildschirmAktiv = false;
+
+  const aufbau = document.getElementById("aufbau");
+  const spielbereich = document.getElementById("spielbereich");
+  const ergebnis = document.getElementById("ergebnis");
+
+  const spielerListe = document.getElementById("spielerListe");
+  const spielerHinzufuegen = document.getElementById("spielerHinzufuegen");
+  const spielStarten = document.getElementById("spielStarten");
+
+  const rundenanzeige = document.getElementById("rundenanzeige");
+  const rundenTitel = document.getElementById("rundenTitel");
+  const punkteEingabe = document.getElementById("punkteEingabe");
+  const rundeSpeichern = document.getElementById("rundeSpeichern");
+  const zwischenstand = document.getElementById("zwischenstand");
+
+  const bildschirmKnopf = document.getElementById("bildschirmKnopf");
+  const neustart = document.getElementById("neustart");
+
+  // SPIELSTAND SPEICHERN
+
+  function speichern() {
+    const daten = { spieler, spielPhase };
+
+    localStorage.setItem(
+      SPEICHER_SCHLUESSEL,
+      JSON.stringify(daten)
+    );
+
+    const status = document.getElementById("speicherStatus");
+
+    if (status) {
+      status.textContent = "✓ Spielstand automatisch gespeichert";
+    }
+  }
+
+  function laden() {
+    try {
+      const daten = localStorage.getItem(SPEICHER_SCHLUESSEL);
+
+      if (!daten) return false;
+
+      const geladen = JSON.parse(daten);
+
+      if (!geladen || !Array.isArray(geladen.spieler)) {
+        return false;
+      }
+
+      if (
+        geladen.spieler.length < 1 ||
+        geladen.spieler.length > 8 ||
+        !geladen.spieler.every(p =>
+          typeof p.name === "string" &&
+          Array.isArray(p.punkte) &&
+          p.punkte.length <= 9 &&
+          p.punkte.every(Number.isFinite)
+        )
+      ) {
+        return false;
+      }
+
+      const runden = geladen.spieler[0].punkte.length;
+
+      if (!geladen.spieler.every(p => p.punkte.length === runden)) {
+        return false;
+      }
+
+      if (!["spielen", "fertig"].includes(geladen.spielPhase)) {
+        return false;
+      }
+
+      spieler = geladen.spieler;
+      spielPhase = geladen.spielPhase;
+
+      return true;
+
+    } catch (fehler) {
+      console.log("Spielstand konnte nicht geladen werden:", fehler);
+      return false;
+    }
+  }
+
+  // SPIELER VERWALTEN
+
+  function spielerZeileErstellen(name = "") {
+    if (spielerListe.children.length >= 8) return;
+
+    const zeile = document.createElement("div");
+    zeile.className = "spielerzeile";
+
+    const eingabe = document.createElement("input");
+    eingabe.type = "text";
+    eingabe.maxLength = 24;
+    eingabe.placeholder = "Name des Spielers";
+    eingabe.value = name;
+    eingabe.className = "spielername";
+
+    const entfernen = document.createElement("button");
+    entfernen.type = "button";
+    entfernen.className = "knopf knopf-rot knopf-klein";
+    entfernen.textContent = "✕";
+    entfernen.setAttribute("aria-label", "Spieler entfernen");
+
+    entfernen.addEventListener("click", () => {
+      zeile.remove();
+      spielerKnopfAktualisieren();
+    });
+
+    zeile.appendChild(eingabe);
+    zeile.appendChild(entfernen);
+
+    spielerListe.appendChild(zeile);
+
+    spielerKnopfAktualisieren();
+  }
+
+  function spielerKnopfAktualisieren() {
+    spielerHinzufuegen.disabled =
+      spielerListe.children.length >= 8;
+  }
+
+  spielerHinzufuegen.addEventListener("click", () => {
+    spielerZeileErstellen();
+  });
+
+  spielStarten.addEventListener("click", () => {
+    const namen = [
+      ...document.querySelectorAll(".spielername")
+    ].map(e => e.value.trim());
+
+    if (namen.length < 2 || namen.some(n => !n)) {
+      alert("Bitte gebt mindestens zwei Spielern einen Namen.");
+      return;
+    }
+
+    const doppelteNamen = namen.some(
+      (n, i) => namen.findIndex(
+        anderer => anderer.toLowerCase() === n.toLowerCase()
+      ) !== i
+    );
+
+    if (doppelteNamen) {
+      alert("Bitte verwendet unterschiedliche Spielernamen.");
+      return;
+    }
+
+    spieler = namen.map((name, index) => ({
+      id: index + 1,
+      name,
+      punkte: []
+    }));
+
+    spielPhase = "spielen";
+
+    speichern();
+    anzeigen();
+  });
+
+  // SPIEL UND RUNDEN
+
+  function aktuelleRunde() {
+    return spieler.length ? spieler[0].punkte.length + 1 : 1;
+  }
+
+  function gesamtpunkte(person) {
+    return person.punkte.reduce((summe, wert) => summe + wert, 0);
+  }
+
+  function sortierteSpieler() {
+    return [...spieler].sort((a, b) =>
+      gesamtpunkte(a) - gesamtpunkte(b) ||
+      a.name.localeCompare(b.name, "de")
+    );
+  }
+
+  function punkteeingabeAnzeigen() {
+    const runde = aktuelleRunde();
+
+    rundenanzeige.textContent = `Runde ${runde} von 9`;
+    rundenTitel.textContent = `Punkte für Runde ${runde}`;
+
+    punkteEingabe.innerHTML = "";
+
+    spieler.forEach(person => {
+      const zeile = document.createElement("div");
+      zeile.className = "spieler-punkte";
+
+      const label = document.createElement("label");
+      label.textContent = person.name;
+
+      const eingabe = document.createElement("input");
+      eingabe.type = "number";
+      eingabe.min = "0";
+      eingabe.step = "1";
+      eingabe.inputMode = "numeric";
+      eingabe.placeholder = "0";
+      eingabe.id = "punkte-" + person.id;
+      eingabe.setAttribute("aria-label", "Punkte für " + person.name);
+
+      zeile.appendChild(label);
+      zeile.appendChild(eingabe);
+
+      punkteEingabe.appendChild(zeile);
+    });
+
+    rundeSpeichern.disabled = false;
+  }
+
+  function zwischenstandAnzeigen() {
+    zwischenstand.innerHTML = "";
+
+    sortierteSpieler().forEach(person => {
+      const zeile = document.createElement("div");
+      zeile.className = "zwischenstand";
+
+      const name = document.createElement("span");
+      name.textContent = person.name;
+
+      const punkte = document.createElement("span");
+      punkte.className = "punktezahl";
+      punkte.textContent = gesamtpunkte(person) + " Punkte";
+
+      zeile.appendChild(name);
+      zeile.appendChild(punkte);
+
+      zwischenstand.appendChild(zeile);
+    });
+  }
+
+  rundeSpeichern.addEventListener("click", () => {
+    const neuePunkte = [];
+
+    for (const person of spieler) {
+      const feld = document.getElementById("punkte-" + person.id);
+      const wert = feld.value.trim();
+
+      if (
+        wert === "" ||
+        !Number.isInteger(Number(wert)) ||
+        Number(wert) < 0
+      ) {
+        alert("Bitte tragt für jeden Spieler eine gültige Punktzahl ein.");
+        feld.focus();
+        return;
+      }
+
+      neuePunkte.push(Number(wert));
+    }
+
+    spieler.forEach((person, index) => {
+      person.punkte.push(neuePunkte[index]);
+    });
+
+    speichern();
+
+    if (aktuelleRunde() > 9) {
+      spielPhase = "fertig";
+      speichern();
+      anzeigen();
+      return;
+    }
+
+    punkteeingabeAnzeigen();
+    zwischenstandAnzeigen();
+  });
+
+  // SIEGEREHRUNG
+
+  function siegerehrungAnzeigen() {
+    const sortiert = sortierteSpieler();
+    const sieger = sortiert[0];
+
+    document.getElementById("siegerName").textContent =
+      "🎉 " + sieger.name + " gewinnt! 🎉";
+
+    const platzierungen = document.getElementById("platzierungen");
+    platzierungen.innerHTML = "";
+
+    let letzterPunktestand = null;
+    let letzterPlatz = 0;
+
+    sortiert.forEach((person, index) => {
+      const punkte = gesamtpunkte(person);
+
+      const platz = punkte === letzterPunktestand
+        ? letzterPlatz
+        : index + 1;
+
+      letzterPunktestand = punkte;
+      letzterPlatz = platz;
+
+      const zeile = document.createElement("div");
+      zeile.className = "platzzeile";
+
+      const nummer = document.createElement("span");
+      nummer.className = "platznummer";
+
+      const medaillen = ["🥇", "🥈", "🥉"];
+
+      nummer.textContent = medaillen[platz - 1] || (platz + ".");
+
+      const name = document.createElement("span");
+      name.className = "platzname";
+      name.textContent = platz + ". Platz – " + person.name;
+
+      const punktzahl = document.createElement("span");
+      punktzahl.className = "platzpunkte";
+      punktzahl.textContent = punkte + " P.";
+
+      zeile.appendChild(nummer);
+      zeile.appendChild(name);
+      zeile.appendChild(punktzahl);
+
+      platzierungen.appendChild(zeile);
+    });
+  }
+
+  // ANZEIGE STEUERN
+
+  function anzeigen() {
+    aufbau.classList.add("versteckt");
+    spielbereich.classList.add("versteckt");
+    ergebnis.classList.add("versteckt");
+
+    if (spielPhase === "aufbau") {
+      aufbau.classList.remove("versteckt");
+    }
+
+    if (spielPhase === "spielen") {
+      spielbereich.classList.remove("versteckt");
+      punkteeingabeAnzeigen();
+      zwischenstandAnzeigen();
+    }
+
+    if (spielPhase === "fertig") {
+      ergebnis.classList.remove("versteckt");
+      siegerehrungAnzeigen();
+    }
+  }
+
+  // NEUES SPIEL
+
+  function neuesSpiel() {
+    if (!confirm("Möchtet ihr wirklich ein neues Spiel starten? Der alte Spielstand wird gelöscht.")) {
+      return;
+    }
+
+    spieler = [];
+    spielPhase = "aufbau";
+
+    localStorage.removeItem(SPEICHER_SCHLUESSEL);
+
+    spielerListe.innerHTML = "";
+    spielerZeileErstellen();
+    spielerZeileErstellen();
+
+    anzeigen();
+  }
+
+  neustart.addEventListener("click", neuesSpiel);
+
+  document.getElementById("neuesSpielErgebnis")
+    .addEventListener("click", neuesSpiel);
+
+  // BILDSCHIRM WACH HALTEN
+
+  async function bildschirmEinschalten() {
+    if (!("wakeLock" in navigator)) {
+      alert("Dein Browser unterstützt den Bildschirmmodus leider nicht.");
+      return;
+    }
+
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      bildschirmAktiv = true;
+      bildschirmKnopf.textContent = "Bildschirm: AN";
+
+      wakeLock.addEventListener("release", () => {
+        bildschirmAktiv = false;
+        bildschirmKnopf.textContent = "Bildschirm: AUS";
+      });
+
+    } catch (fehler) {
+      alert("Der Bildschirmmodus konnte nicht aktiviert werden.");
+      bildschirmAktiv = false;
+    }
+  }
+
+  async function bildschirmAusschalten() {
+    if (wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+
+    bildschirmAktiv = false;
+    bildschirmKnopf.textContent = "Bildschirm: AUS";
+  }
+
+  bildschirmKnopf.addEventListener("click", async () => {
+    if (bildschirmAktiv) {
+      await bildschirmAusschalten();
+    } else {
+      await bildschirmEinschalten();
+    }
+  });
+
+  document.addEventListener("visibilitychange", async () => {
+    if (
+      document.visibilityState === "visible" &&
+      bildschirmAktiv &&
+      !wakeLock
+    ) {
+      await bildschirmEinschalten();
+    }
+  });
+
+  // START
+
+  if (laden()) {
+    anzeigen();
+  } else {
+    spielerZeileErstellen();
+    spielerZeileErstellen();
+    anzeigen();
+  }
+
+</script>
+
+</body>
+</html>

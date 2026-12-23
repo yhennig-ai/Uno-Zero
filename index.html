@@ -2,89 +2,83 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F49A24">
-    <meta name="description" content="UNO ZERO – Unser Punktebegleiter für den Spieleabend">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A6C77A">
 
-    <title>UNO ZERO</title>
+  <title>ZERO SCORE</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-    <div class="app-container">
+  <main class="startseite">
 
-        <header class="app-header">
-            <div class="logo-bereich">
-                <span class="logo-uno">UNO</span>
-                <span class="logo-zero">ZERO</span>
-            </div>
-            <p>Unser Spieleabend</p>
-        </header>
+    <header class="kopfbereich">
+      <div class="logo-bereich">
+        <div class="logo-text">
+          ZERO <span>SCORE</span>
+        </div>
 
-        <main id="app">
+        <div class="logo-karten" aria-hidden="true">
+          <div class="mini-karte mini-lila">1</div>
+          <div class="mini-karte mini-orange">2</div>
+          <div class="mini-karte mini-gruen">3</div>
+          <div class="mini-karte mini-schwarz">4</div>
+        </div>
+      </div>
 
-            <section id="startseite" class="seite aktiv">
+      <p class="untertitel">
+        Vier Spiele. Ein Ziel. Null Punkte.
+      </p>
+    </header>
 
-                <h1>Auf die Plätze, fertig, los!</h1>
-                <p class="untertitel">
-                    Wer sammelt die wenigsten Punkte?
-                </p>
+    <section class="spielbereich">
 
-                <div class="karten-deko">
-                    <div class="deko-karte rot">0</div>
-                    <div class="deko-karte gelb">0</div>
-                    <div class="deko-karte blau">0</div>
-                    <div class="deko-karte gruen">0</div>
-                </div>
+      <a href="Spiel1.html" class="spielkarte spiel-lila">
+        <span class="spielnummer">01</span>
+        <span class="spielname">SPIEL 1</span>
+        <span class="spielhinweis">Los geht's</span>
+      </a>
 
-                <div class="startkarte">
-                    <h2>Neues Spiel starten</h2>
+      <a href="Spiel2.html" class="spielkarte spiel-orange">
+        <span class="spielnummer">02</span>
+        <span class="spielname">SPIEL 2</span>
+        <span class="spielhinweis">Los geht's</span>
+      </a>
 
-                    <label for="spieleranzahl">
-                        Wie viele spielen mit?
-                    </label>
+      <a href="Spiel3.html" class="spielkarte spiel-gruen">
+        <span class="spielnummer">03</span>
+        <span class="spielname">SPIEL 3</span>
+        <span class="spielhinweis">Los geht's</span>
+      </a>
 
-                    <select id="spieleranzahl">
-                        <option value="2">2 Spieler</option>
-                        <option value="3">3 Spieler</option>
-                        <option value="4" selected>4 Spieler</option>
-                        <option value="5">5 Spieler</option>
-                        <option value="6">6 Spieler</option>
-                        <option value="7">7 Spieler</option>
-                        <option value="8">8 Spieler</option>
-                    </select>
+      <a href="Spiel4.html" class="spielkarte spiel-schwarz">
+        <span class="spielnummer">04</span>
+        <span class="spielname">SPIEL 4</span>
+        <span class="spielhinweis">Los geht's</span>
+      </a>
 
-                    <div id="spielernamen"></div>
+    </section>
 
-                    <button id="spielStarten" class="haupt-button">
-                        Spiel starten
-                    </button>
-                </div>
+    <footer class="fussbereich">
+      <p>Gemeinsam spielen macht mehr Spaß.</p>
+    </footer>
 
-            </section>
+  </main>
 
-        </main>
-
-        <footer>
-            UNO ZERO · 9 Runden voller Spannung
-        </footer>
-
-    </div>
-
-    <script src="script.js"></script>
-    <script>
+  <script>
     if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            navigator.serviceWorker.register("./service-worker.js")
-                .then(() => console.log("UNO ZERO ist offline bereit!"))
-                .catch(fehler => console.log("Service Worker Fehler:", fehler));
-        });
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js")
+          .catch(error => {
+            console.log("Service Worker konnte nicht gestartet werden:", error);
+          });
+      });
     }
-</script>
+  </script>
 
 </body>
 </html>

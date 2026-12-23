@@ -13,7 +13,6 @@ let aktuelleRunde = 1;
 let wakeLock = null;
 let wachhaltenAktiv = false;
 
-
 // ==========================================
 // SICHERHEIT: HTML-SONDERZEICHEN ABSICHERN
 // ==========================================
@@ -28,6 +27,192 @@ function escapeHTML(text) {
     })[zeichen]);
 }
 
+// ==========================================
+// SIEGESFANFARE
+// ==========================================
+
+function fanfareAbspielen() {
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    try {
+
+        const audio = new AudioContext();
+
+        audio.resume();
+
+        const melodie = [
+            { ton: 523.25, zeit: 0.00, dauer: 0.22 },
+            { ton: 659.25, zeit: 0.23, dauer: 0.22 },
+            { ton: 783.99, zeit: 0.46, dauer: 0.22 },
+            { ton: 1046.50, zeit: 0.72, dauer: 0.55 },
+            { ton: 783.99, zeit: 1.32, dauer: 0.20 },
+            { ton: 1046.50, zeit: 1.55, dauer: 0.70 }
+        ];
+
+        melodie.forEach(note => {
+
+            const oszillator = audio.createOscillator();
+            const lautstaerke = audio.createGain();
+
+            oszillator.type = "triangle";
+            oszillator.frequency.value = note.ton;
+
+            const start = audio.currentTime + note.zeit;
+            const ende = start + note.dauer;
+
+            lautstaerke.gain.setValueAtTime(0.001, start);
+
+            lautstaerke.gain.linearRampToValueAtTime(
+                0.22,
+                start + 0.04
+            );
+
+            lautstaerke.gain.setValueAtTime(
+                0.22,
+                ende - 0.08
+            );
+
+            lautstaerke.gain.exponentialRampToValueAtTime(
+                0.001,
+                ende
+            );
+
+            oszillator.connect(lautstaerke);
+            lautstaerke.connect(audio.destination);
+
+            oszillator.start(start);
+            oszillator.stop(ende + 0.02);
+        });
+
+        setTimeout(() => {
+            audio.close();
+        }, 3000);
+
+    } catch (fehler) {
+
+        console.log("Die Fanfare konnte nicht abgespielt werden.", fehler);
+    }
+}
+
+// ==========================================
+// KONFETTI-REGEN
+// ==========================================
+
+function konfettiStarten() {
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "99999";
+
+    document.body.appendChild(canvas);
+
+    const breite = window.innerWidth;
+    const hoehe = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = breite * dpr;
+    canvas.height = hoehe * dpr;
+
+    ctx.scale(dpr, dpr);
+
+    const farben = [
+        "#F44336",
+        "#FFC107",
+        "#2196F3",
+        "#4CAF50",
+        "#FF69B4",
+        "#9C27B0",
+        "#FF9800"
+    ];
+
+    const teilchen = [];
+
+    for (let i = 0; i < 160; i++) {
+
+        teilchen.push({
+
+            x: Math.random() * breite,
+            y: -Math.random() * hoehe,
+
+            groesse: Math.random() * 8 + 4,
+
+            geschwindigkeit: Math.random() * 4 + 2,
+
+            seitwaerts: Math.random() * 4 - 2,
+
+            drehung: Math.random() * 360,
+
+            drehGeschwindigkeit: Math.random() * 8 - 4,
+
+            farbe: farben[
+                Math.floor(Math.random() * farben.length)
+            ]
+
+        });
+    }
+
+    let startZeit = null;
+
+    function zeichnen(zeit) {
+
+        if (!startZeit) startZeit = zeit;
+
+        const vergangen = zeit - startZeit;
+
+        ctx.clearRect(0, 0, breite, hoehe);
+
+        teilchen.forEach(stueck => {
+
+            stueck.y += stueck.geschwindigkeit;
+            stueck.x += stueck.seitwaerts;
+            stueck.drehung += stueck.drehGeschwindigkeit;
+
+            if (stueck.y > hoehe + 20) {
+                stueck.y = -20;
+                stueck.x = Math.random() * breite;
+            }
+
+            ctx.save();
+
+            ctx.translate(stueck.x, stueck.y);
+
+            ctx.rotate(stueck.drehung * Math.PI / 180);
+
+            ctx.fillStyle = stueck.farbe;
+
+            ctx.fillRect(
+                -stueck.groesse / 2,
+                -stueck.groesse / 2,
+                stueck.groesse,
+                stueck.groesse * 0.65
+            );
+
+            ctx.restore();
+
+        });
+
+        if (vergangen < 4500) {
+
+            requestAnimationFrame(zeichnen);
+
+        } else {
+
+            canvas.remove();
+        }
+    }
+
+    requestAnimationFrame(zeichnen);
+}
 
 // ==========================================
 // SPIELSTAND SPEICHERN
@@ -47,7 +232,6 @@ function spielstandSpeichern() {
     );
 }
 
-
 // ==========================================
 // SPIELSTAND LÖSCHEN
 // ==========================================
@@ -55,7 +239,6 @@ function spielstandSpeichern() {
 function spielstandLoeschen() {
     localStorage.removeItem(SPEICHER_SCHLUESSEL);
 }
-
 
 // ==========================================
 // WACHHALTE-MODUS
@@ -110,7 +293,6 @@ async function wachhalteSperreAnfordern() {
     }
 }
 
-
 async function wachhalteModusUmschalten() {
 
     if (wachhaltenAktiv) {
@@ -140,7 +322,6 @@ async function wachhalteModusUmschalten() {
     }
 }
 
-
 async function wachhalteModusBeenden() {
 
     wachhaltenAktiv = false;
@@ -156,7 +337,6 @@ async function wachhalteModusBeenden() {
         wakeLock = null;
     }
 }
-
 
 function wachhalteAnzeigeAktualisieren(nachricht) {
 
@@ -176,7 +356,6 @@ function wachhalteAnzeigeAktualisieren(nachricht) {
     status.textContent = nachricht;
 }
 
-
 // Wenn die App wieder sichtbar wird, Sperre erneut anfordern.
 
 document.addEventListener("visibilitychange", () => {
@@ -188,7 +367,6 @@ document.addEventListener("visibilitychange", () => {
         wachhalteSperreAnfordern();
     }
 });
-
 
 // ==========================================
 // SPIELERNAMEN-FELDER ERSTELLEN
@@ -218,7 +396,6 @@ function namenFelderErstellen() {
     }
 }
 
-
 // ==========================================
 // SPIELERANZAHL ÄNDERN
 // ==========================================
@@ -229,7 +406,6 @@ spieleranzahl.addEventListener("change", () => {
 
     namenFelderErstellen();
 });
-
 
 // ==========================================
 // NEUES SPIEL STARTEN
@@ -257,7 +433,6 @@ spielStarten.addEventListener("click", () => {
 
     spielOeffnen();
 });
-
 
 // ==========================================
 // SPIELÖBERFLÄCHE ANZEIGEN
@@ -357,7 +532,6 @@ function spielOeffnen() {
 
 }
 
-
 // ==========================================
 // PUNKTEINGABE ANZEIGEN
 // ==========================================
@@ -391,7 +565,6 @@ function punkteEingabeAnzeigen() {
         `;
     });
 }
-
 
 // ==========================================
 // RUNDE SPEICHERN
@@ -439,10 +612,9 @@ function rundeSpeichern() {
 
     } else {
 
-        spielAbschliessen();
+        spielAbschliessen(true);
     }
 }
-
 
 // ==========================================
 // GESAMTPUNKTE BERECHNEN
@@ -456,7 +628,6 @@ function gesamtpunkte(spielerIndex) {
 
     }, 0);
 }
-
 
 // ==========================================
 // RANGLISTE AKTUALISIEREN
@@ -496,7 +667,6 @@ function ranglisteAktualisieren() {
         `;
     });
 }
-
 
 // ==========================================
 // RUNDENÜBERSICHT ANZEIGEN
@@ -565,7 +735,6 @@ function rundenUebersichtAktualisieren() {
         });
 }
 
-
 // ==========================================
 // RUNDE NACHTRÄGLICH BEARBEITEN
 // ==========================================
@@ -613,22 +782,22 @@ function rundeBearbeiten(rundenIndex) {
 
     rundenUebersichtAktualisieren();
 
-    // Siegerehrung nach einer Korrektur neu berechnen
+    // Siegerehrung nach einer Korrektur neu berechnen,
+    // aber keine zweite Fanfare abspielen.
 
     if (aktuelleRunde > 9) {
 
         document.querySelector(".siegerkarte")?.remove();
 
-        spielAbschliessen();
+        spielAbschliessen(false);
     }
 }
-
 
 // ==========================================
 // SIEGEREHRUNG NACH NEUN RUNDEN
 // ==========================================
 
-function spielAbschliessen() {
+function spielAbschliessen(mitFeier = true) {
 
     wachhalteModusBeenden();
 
@@ -678,21 +847,32 @@ function spielAbschliessen() {
 
     const siegerHTML = platzierungen.map(eintrag => `
 
-        <div class="sieger-zeile platz-${eintrag.platz}">
+        <div class="sieger-zeile platz-${eintrag.platz}"
+            style="
+                display:flex;
+                align-items:center;
+                gap:10px;
+                padding:13px 10px;
+                margin:8px 0;
+                border-radius:12px;
+                background:${eintrag.platz === 1 ? "#FFF0B8" : eintrag.platz === 2 ? "#EEF1F5" : eintrag.platz === 3 ? "#F8E3D2" : "#F7F7F7"};
+                border:${eintrag.platz === 1 ? "2px solid #E6B422" : "1px solid #dddddd"};
+            ">
 
-            <span class="sieger-medaille">
+            <span class="sieger-medaille"
+                style="font-size:${eintrag.platz === 1 ? "36px" : "28px"}">
 
                 ${medaillen[eintrag.platz] || "🏅"}
 
             </span>
 
-            <strong>
+            <strong style="min-width:65px">
 
                 ${eintrag.platz}. Platz
 
             </strong>
 
-            <span class="sieger-name">
+            <span class="sieger-name" style="flex:1; font-weight:600">
 
                 ${escapeHTML(eintrag.name)}
 
@@ -710,15 +890,80 @@ function spielAbschliessen() {
 
     spielseite.insertAdjacentHTML("afterbegin", `
 
+        <style>
+
+            .siegerkarte {
+                text-align: center;
+                padding: 22px 14px;
+                margin-bottom: 22px;
+                border-radius: 20px;
+                background: linear-gradient(145deg, #FFF4CF, #FFFFFF, #FFE5B5);
+                box-shadow: 0 5px 18px rgba(0,0,0,0.13);
+                animation: siegerErscheinen 0.8s ease-out;
+            }
+
+            .sieger-pokal {
+                font-size: 76px;
+                display: block;
+                animation: pokalWackeln 1.2s ease-in-out infinite alternate;
+            }
+
+            .siegerkarte h1 {
+                color: #B56A00;
+                font-size: 27px;
+                margin: 12px 0;
+            }
+
+            .siegerkarte h2 {
+                color: #333;
+                margin-bottom: 20px;
+            }
+
+            .sieger-abschluss {
+                font-size: 21px;
+                font-weight: bold;
+                color: #B56A00;
+                margin-top: 22px;
+            }
+
+            .sieger-konfetti {
+                font-size: 30px;
+                margin: 12px 0;
+            }
+
+            @keyframes siegerErscheinen {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px) scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            @keyframes pokalWackeln {
+                from {
+                    transform: rotate(-7deg) scale(1);
+                }
+                to {
+                    transform: rotate(7deg) scale(1.08);
+                }
+            }
+
+        </style>
+
         <div class="siegerkarte">
 
             <div class="sieger-konfetti">
-                🎉 🃏 🎉
+                🎉 🎊 🃏 🎊 🎉
             </div>
+
+            <span class="sieger-pokal">🏆</span>
 
             <h1>Das Spiel ist beendet!</h1>
 
-            <h2>Unsere Siegerehrung</h2>
+            <h2>Unsere große Siegerehrung</h2>
 
             <div class="siegerliste">
 
@@ -732,6 +977,14 @@ function spielAbschliessen() {
 
             </p>
 
+            <div style="font-size:28px; margin-top:12px">
+                🎺 🎉 🥳 🎉 🎺
+            </div>
+
+            <p style="font-size:15px; color:#555">
+                UNO ZERO – Der Abend hat einen Sieger!
+            </p>
+
         </div>
 
     `);
@@ -739,8 +992,16 @@ function spielAbschliessen() {
     document.getElementById("rundeSpeichern").style.display = "none";
 
     document.getElementById("punkteEingabe").style.display = "none";
-}
 
+    // Fanfare und Konfetti nur beim echten Spielabschluss.
+
+    if (mitFeier) {
+
+        fanfareAbspielen();
+
+        konfettiStarten();
+    }
+}
 
 // ==========================================
 // NEUES SPIEL STARTEN
@@ -767,7 +1028,6 @@ function neuesSpiel() {
 
     window.location.reload();
 }
-
 
 // ==========================================
 // GESPEICHERTEN SPIELSTAND WIEDERHERSTELLEN
@@ -811,7 +1071,7 @@ function spielBeimOeffnenPruefen() {
 
                 if (aktuelleRunde > 9) {
 
-                    spielAbschliessen();
+                    spielAbschliessen(false);
                 }
 
                 return;
@@ -833,7 +1093,6 @@ function spielBeimOeffnenPruefen() {
 
     namenFelderErstellen();
 }
-
 
 // ==========================================
 // APP STARTEN
