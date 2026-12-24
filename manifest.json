@@ -1,7 +1,7 @@
 
 {
-    "name": "UNO ZERO",
-    "short_name": "UNO ZERO",
+    "name": "ZERO SCORE",
+    "short_name": "ZERO SCORE",
     "description": "Unser Punktebegleiter für den Spieleabend.",
     "start_url": "./index.html",
     "scope": "./",

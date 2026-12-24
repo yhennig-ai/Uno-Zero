@@ -377,3 +377,25 @@ body {
     font-size: 1.05rem;
   }
 }
+
+/* =====================================
+   AKTIVES SPIEL – STATUSANZEIGE
+   ===================================== */
+
+.spielkarte.spielkarte-aktiv {
+  background: linear-gradient(140deg, #858585, #555555);
+  border-color: rgba(255,255,255,0.95);
+  box-shadow:
+    0 9px 0 rgba(0,0,0,0.25),
+    0 14px 22px rgba(0,0,0,0.12);
+}
+
+.spielkarte.spielkarte-aktiv .spielhinweis {
+  background: #F7D94C;
+  color: #355B32;
+  font-weight: 1000;
+}
+
+.spielkarte.spielkarte-aktiv:hover {
+  filter: brightness(1.08);
+}

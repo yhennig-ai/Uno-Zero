@@ -40,25 +40,25 @@
       <a href="Spiel1.html" class="spielkarte spiel-lila">
         <span class="spielnummer">01</span>
         <span class="spielname">SPIEL 1</span>
-        <span class="spielhinweis">Los geht's</span>
+        <span class="spielhinweis">LOS GEHT'S</span>
       </a>
 
       <a href="Spiel2.html" class="spielkarte spiel-orange">
         <span class="spielnummer">02</span>
         <span class="spielname">SPIEL 2</span>
-        <span class="spielhinweis">Los geht's</span>
+        <span class="spielhinweis">LOS GEHT'S</span>
       </a>
 
       <a href="Spiel3.html" class="spielkarte spiel-gruen">
         <span class="spielnummer">03</span>
         <span class="spielname">SPIEL 3</span>
-        <span class="spielhinweis">Los geht's</span>
+        <span class="spielhinweis">LOS GEHT'S</span>
       </a>
 
       <a href="Spiel4.html" class="spielkarte spiel-schwarz">
         <span class="spielnummer">04</span>
         <span class="spielname">SPIEL 4</span>
-        <span class="spielhinweis">Los geht's</span>
+        <span class="spielhinweis">LOS GEHT'S</span>
       </a>
 
     </section>
@@ -70,14 +70,101 @@
   </main>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("service-worker.js")
-          .catch(error => {
-            console.log("Service Worker konnte nicht gestartet werden:", error);
-          });
+
+    // STATUS DER SPIELE ANZEIGEN
+
+    function spielstatusAnzeigen() {
+
+      const spiele = [
+        { nummer: 1, speicher: "zeroScoreSpiel1" },
+        { nummer: 2, speicher: "zeroScoreSpiel2" },
+        { nummer: 3, speicher: "zeroScoreSpiel3" },
+        { nummer: 4, speicher: "zeroScoreSpiel4" }
+      ];
+
+      spiele.forEach(function(spiel) {
+
+        const karte = document.querySelector(
+          '.spielkarte[href="Spiel' + spiel.nummer + '.html"]'
+        );
+
+        if (!karte) return;
+
+        const hinweis = karte.querySelector(".spielhinweis");
+
+        if (!hinweis) return;
+
+        let spielLaeuft = false;
+
+        try {
+
+          const gespeichert = localStorage.getItem(spiel.speicher);
+
+          if (gespeichert) {
+
+            const daten = JSON.parse(gespeichert);
+
+            spielLaeuft = daten.spielPhase === "spielen";
+
+          }
+
+        } catch (fehler) {
+
+          console.log(
+            "Spielstand konnte nicht gelesen werden:",
+            fehler
+          );
+
+        }
+
+        karte.classList.toggle(
+          "spielkarte-aktiv",
+          spielLaeuft
+        );
+
+        hinweis.textContent = spielLaeuft
+          ? "WEITERSPIELEN"
+          : "LOS GEHT'S";
+
       });
+
     }
+
+    // Beim Öffnen der Startseite prüfen
+
+    spielstatusAnzeigen();
+
+    // Beim Zurückkehren zur Startseite prüfen
+
+    window.addEventListener("pageshow", spielstatusAnzeigen);
+
+    window.addEventListener("focus", spielstatusAnzeigen);
+
+    window.addEventListener("storage", spielstatusAnzeigen);
+
+    document.addEventListener("visibilitychange", function() {
+
+      if (!document.hidden) {
+        spielstatusAnzeigen();
+      }
+
+    });
+
+    // Service Worker
+
+    if ("serviceWorker" in navigator) {
+
+      window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("service-worker.js")
+          .catch(function(error) {
+            console.log("Service Worker Fehler:", error);
+          });
+
+      });
+
+    }
+
   </script>
 
 </body>
